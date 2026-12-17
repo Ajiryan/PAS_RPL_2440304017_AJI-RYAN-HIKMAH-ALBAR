@@ -73,7 +73,7 @@ const render = () => {
           <div><h2 class="c-title">${b.nama}</h2><p class="c-origin">${b.asal || 'Produsen lokal'}</p></div>
         </div>
         <div class="c-body"><div class="c-price-row"><span class="c-price">${rp(b.harga)} / ${b.satuan}</span><span class="c-stock">Stok ${b.stok} ${b.satuan}</span></div>
-        ${state.user.role === 'pelanggan' ? `<a href="pesan.html?bahan=${b.id}" class="btn btn-moss btn-full">Pesan →</a>` : ''}</div></article>`;
+        ${state.user.role === 'pelanggan' ? `<a href="pesan.php?bahan=${b.id}" class="btn btn-moss btn-full">Pesan →</a>` : ''}</div></article>`;
     }).join('') || '<p>Belum ada bahan baku.</p>';
   }
 
@@ -181,7 +181,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // menu sesuai peran
   const role = state.user.role;
-  const boleh = ['index.html', { pelanggan: 'pesan.html', produksi: 'admin.html', pemilik: 'pemilik.html' }[role]];
+  const boleh = ['index.html', { pelanggan: 'pesan.php', produksi: 'admin.php', pemilik: 'pemilik.php' }[role]];
   if (!boleh.includes(halaman)) return void (location.href = boleh[1]);
   const nav = document.querySelector('.nav-links');
   nav.querySelectorAll('a').forEach(a => { if (!boleh.includes(a.getAttribute('href'))) a.remove(); });

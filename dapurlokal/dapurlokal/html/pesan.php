@@ -1,3 +1,4 @@
+<?php require __DIR__ . '/../api/auth.php'; jaga('pelanggan'); ?>
 <!DOCTYPE html>
 <html lang="id">
 
@@ -23,9 +24,9 @@
       </a>
       <nav class="nav-links" aria-label="Navigasi Utama">
         <a href="index.html" class="nav-link">Daftar Produk</a>
-        <a href="pesan.html" class="nav-link active">Pemesanan &amp; Status</a>
-        <a href="admin.html" class="nav-link">Stok &amp; Produksi</a>
-        <a href="pemilik.html" class="nav-link">Rekap &amp; Laporan</a>
+        <a href="pesan.php" class="nav-link active">Pemesanan &amp; Status</a>
+        <a href="admin.php" class="nav-link">Stok &amp; Produksi</a>
+        <a href="pemilik.php" class="nav-link">Rekap &amp; Laporan</a>
       </nav>
     </div>
   </header>

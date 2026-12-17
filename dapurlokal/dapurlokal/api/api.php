@@ -1,6 +1,4 @@
 <?php
-session_set_cookie_params(['httponly' => true, 'samesite' => 'Strict']);
-session_start();
 header('Content-Type: application/json');
 
 function out(mixed $d, int $c = 200) { http_response_code($c); echo json_encode($d); exit; }
@@ -10,7 +8,7 @@ function teks(string $k) { global $in; return trim(str_replace(['<', '>', '"', "
 function angka(string $k) { global $in; return (int)($in[$k] ?? 0); }
 function wajib(string $k) { $v = teks($k); if ($v === '') gagal("Isian $k wajib diisi"); return $v; }
 function positif(string $k) { $v = angka($k); if ($v < 1) gagal("Isian $k minimal 1"); return $v; }
-function peran(string $r) { if ($_SESSION['user']['role'] !== $r) gagal('Akses ditolak', 403); }
+function peran(string $r) { global $user; if ($user['role'] !== $r) gagal('Akses ditolak', 403); }
 function catat(?int $pesanan, ?int $bahan, string $tahap, int $jumlah, int $sisa) {
     q('INSERT INTO riwayat_produksi (pesanan_id,bahan_id,tahap,jumlah,sisa) VALUES (?,?,?,?,?)', [$pesanan, $bahan, $tahap, $jumlah, $sisa]);
 }
@@ -40,7 +38,7 @@ function migrasi(PDO $db) {
 }
 
 try {
-    require 'config.php';
+    require __DIR__ . '/auth.php';
     migrasi($db);
     $a = $_GET['a'] ?? '';
     $in = [];
@@ -59,14 +57,12 @@ try {
     if ($a === 'login') {
         $u = q('SELECT * FROM users WHERE username=?', [teks('username')])->fetch();
         if (!$u || !password_verify((string)($in['password'] ?? ''), $u['password'])) gagal('Username atau password salah');
-        session_regenerate_id(true);
-        unset($u['password']);
-        $_SESSION['user'] = $u;
+        mulai_sesi((int)$u['id']);
         out(['role' => $u['role']]);
     }
-    if ($a === 'logout') { session_destroy(); out(['ok' => true]); }
+    if ($a === 'logout') { hapus_sesi(); out(['ok' => true]); }
 
-    $user = $_SESSION['user'] ?? null;
+    $user = user_aktif();
     if (!$user) gagal('Silakan login', 401);
 
     switch ($a) {
