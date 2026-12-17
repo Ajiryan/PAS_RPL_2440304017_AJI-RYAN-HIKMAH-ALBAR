@@ -1,0 +1,213 @@
+/* CSS Khusus Halaman Beranda (index.html) — Galeri Kartu Ala Beranda Canva */
+.canva-home {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px 24px 72px;
+}
+
+/* Hero Banner ala Beranda Canva */
+.canva-hero {
+  background: linear-gradient(120deg, #E8F1EA 0%, #FBF4E4 52%, #FCECE6 100%);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 32px 28px;
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.canva-hero-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: rgba(255, 255, 255, 0.85);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.canva-hero h1 {
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  max-width: 24ch;
+  color: var(--ink);
+}
+
+.canva-hero p {
+  max-width: 52ch;
+  font-size: 0.94rem;
+  color: var(--ink-muted);
+}
+
+.canva-search-bar {
+  width: 100%;
+  max-width: 560px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 6px 8px 6px 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 18px rgba(24, 25, 27, 0.06);
+  margin-top: 4px;
+}
+
+.canva-search-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--font-main);
+  font-size: 0.92rem;
+  color: var(--ink);
+  padding: 8px 4px;
+}
+
+/* Bar Kategori & Ringkasan */
+.canva-filter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.cat-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.canva-meta-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  font-weight: 600;
+}
+
+/* Grid Kartu Produk Ala Canva */
+.canva-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.c-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+.c-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(24, 25, 27, 0.08);
+}
+
+.c-thumb {
+  padding: 18px;
+  min-height: 148px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.c-thumb-laut { background: #E4EFE6; }
+.c-thumb-tepung { background: #FCF2DC; }
+.c-thumb-rempah { background: #FCE8E2; }
+.c-thumb-kelapa { background: #EBF2E7; }
+.c-thumb-umum { background: #F2F0EA; }
+
+.c-thumb-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.c-cat-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+}
+
+.c-code-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.c-title {
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+.c-origin {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.c-body {
+  padding: 16px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.c-price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.c-price {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.c-stock {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: var(--bg);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+@media (max-width: 960px) {
+  .canva-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 620px) {
+  .canva-cards-grid {
+    grid-template-columns: 1fr;
+  }
+  .canva-hero {
+    padding: 24px 18px;
+  }
+}
