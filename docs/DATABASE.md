@@ -1,6 +1,6 @@
 # Dokumentasi Database — DapurLokal
 
-Database MySQL/MariaDB bernama **`dapurlokal`** didefinisikan di [`dapurlokal/dapurlokal/database.sql`](../dapurlokal/dapurlokal/database.sql) dan diakses melalui PDO pada [`dapurlokal/dapurlokal/api/config.php`](../dapurlokal/dapurlokal/api/config.php).
+Database MySQL/MariaDB bernama **`dapurlokal`** didefinisikan di [`dapurlokal/database.sql`](../dapurlokal/database.sql) dan diakses melalui PDO pada [`dapurlokal/api/config.php`](../dapurlokal/api/config.php).
 
 ---
 
@@ -111,5 +111,5 @@ Mencatat setiap perubahan stok manual maupun pengurangan stok saat proses produk
 
 ## Migrasi Otomatis & Proteksi
 
-- **Fungsi `migrasi(PDO $db)`** di [`api/api.php`](../dapurlokal/dapurlokal/api/api.php): Secara otomatis memastikan kolom `pelanggan` dan `bahan_id` tersedia pada tabel `pesanan` serta membersihkan tabel lama (`resep`, `produk`) apabila database masih memakai skema versi sebelumnya.
-- **Proteksi file SQL**: File [`.htaccess`](../dapurlokal/dapurlokal/.htaccess) memblokir akses HTTP langsung ke `database.sql` dengan aturan `Require all denied`.
+- **Fungsi `migrasi(PDO $db)`** di [`api/api.php`](../dapurlokal/api/api.php): Secara otomatis memastikan kolom `pelanggan` dan `bahan_id` tersedia pada tabel `pesanan` serta membersihkan tabel lama (`resep`, `produk`) apabila database masih memakai skema versi sebelumnya.
+- **Proteksi file SQL**: File [`.htaccess`](../dapurlokal/.htaccess) memblokir akses HTTP langsung ke `database.sql` dengan aturan `Require all denied`.

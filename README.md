@@ -39,7 +39,7 @@ Setiap dokumen `.docx` tersedia pula dalam `.pdf`.
 
 ## Dokumentasi Tambahan
 
-- [Cara Menjalankan Aplikasi](dapurlokal/dapurlokal/README.md) — Prasyarat Laragon, impor `database.sql`, dan akun demo.
+- [Cara Menjalankan Aplikasi](dapurlokal/README.md) — Prasyarat Laragon, impor `database.sql`, dan akun demo.
 - [Arsitektur Sistem](docs/ARSITEKTUR.md) — Alur aplikasi, otorisasi peran, keamanan sesi (`auth.php`), dan struktur frontend.
 - [Dokumentasi Database](docs/DATABASE.md) — ERD, detail tabel, relasi `ON DELETE CASCADE`, dan migrasi otomatis.
 - [Dokumentasi API](docs/API.md) — Spesifikasi endpoint `api/api.php?a=...`, payload JSON, validasi, dan kode HTTP.

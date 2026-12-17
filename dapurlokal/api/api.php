@@ -63,19 +63,24 @@ try {
     if ($a === 'logout') { hapus_sesi(); out(['ok' => true]); }
 
     $user = user_aktif();
+    if ($a === 'data') {
+        $d = ['user' => $user, 'bahan' => [], 'pesanan' => [], 'riwayat' => []];
+        $milik = !$user || $user['role'] === 'pelanggan';
+        $d['bahan'] = $milik
+            ? q('SELECT id,nama,kategori,satuan,asal,harga,stok FROM bahan_baku ORDER BY nama')->fetchAll()
+            : q('SELECT b.*, COALESCE((SELECT -SUM(jumlah) FROM riwayat_produksi h WHERE h.bahan_id=b.id AND h.pesanan_id IS NOT NULL),0) terpakai FROM bahan_baku b ORDER BY b.nama')->fetchAll();
+        if ($user) {
+            $d['pesanan'] = q('SELECT o.*, COALESCE(NULLIF(o.pelanggan,""), u.nama) pelanggan, b.nama bahan, b.satuan FROM pesanan o JOIN users u ON u.id=o.user_id
+                JOIN bahan_baku b ON b.id=o.bahan_id' . ($milik ? ' WHERE o.user_id=?' : '') . ' ORDER BY o.id DESC', $milik ? [$user['id']] : [])->fetchAll();
+            if (!$milik) {
+                $d['riwayat'] = q('SELECT h.*, b.nama bahan, b.satuan FROM riwayat_produksi h LEFT JOIN bahan_baku b ON b.id=h.bahan_id ORDER BY h.id DESC')->fetchAll();
+            }
+        }
+        out($d);
+    }
     if (!$user) gagal('Silakan login', 401);
 
     switch ($a) {
-    case 'data':
-        $d = ['user' => $user, 'bahan' => [], 'riwayat' => []];
-        $d['bahan'] = q('SELECT b.*, COALESCE((SELECT -SUM(jumlah) FROM riwayat_produksi h WHERE h.bahan_id=b.id AND h.pesanan_id IS NOT NULL),0) terpakai FROM bahan_baku b ORDER BY b.nama')->fetchAll();
-        $milik = $user['role'] === 'pelanggan';
-        $d['pesanan'] = q('SELECT o.*, COALESCE(NULLIF(o.pelanggan,""), u.nama) pelanggan, b.nama bahan, b.satuan FROM pesanan o JOIN users u ON u.id=o.user_id
-            JOIN bahan_baku b ON b.id=o.bahan_id' . ($milik ? ' WHERE o.user_id=?' : '') . ' ORDER BY o.id DESC', $milik ? [$user['id']] : [])->fetchAll();
-        if (!$milik) {
-            $d['riwayat'] = q('SELECT h.*, b.nama bahan, b.satuan FROM riwayat_produksi h LEFT JOIN bahan_baku b ON b.id=h.bahan_id ORDER BY h.id DESC')->fetchAll();
-        }
-        out($d);
 
     case 'pesan':
         peran('pelanggan');

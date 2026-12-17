@@ -1,11 +1,11 @@
 # Dokumentasi API — DapurLokal
 
-Seluruh permintaan API ditangani oleh [`dapurlokal/dapurlokal/api/api.php`](../dapurlokal/dapurlokal/api/api.php) dengan format respons JSON.
+Seluruh permintaan API ditangani oleh [`dapurlokal/api/api.php`](../dapurlokal/api/api.php) dengan format respons JSON.
 
 - **Method**:
   - `GET` untuk `?a=data`
   - `POST` dengan header `Content-Type: application/json` untuk seluruh endpoint lainnya (selain itu mengembalikan `405 Permintaan tidak valid`).
-- **Autentikasi**: Selain `daftar`, `login`, dan `logout`, pengguna harus memiliki sesi login aktif (jika tidak, mengembalikan `401 Silakan login`).
+- **Autentikasi**: Selain `daftar`, `login`, `logout`, dan `data` (katalog publik), pengguna harus memiliki sesi login aktif (jika tidak, mengembalikan `401 Silakan login`).
 
 ---
 
@@ -56,6 +56,7 @@ Mengambil data sesuai peran pengguna yang sedang login.
   }
   ```
 - **Catatan Akses**:
+  - Pengunjung yang belum login menerima `user: null`, daftar `bahan` katalog publik, serta `pesanan: []` dan `riwayat: []`.
   - Peran `pelanggan` hanya menerima `pesanan` miliknya sendiri dan `riwayat` dikembalikan sebagai array kosong `[]`.
   - Peran `produksi` dan `pemilik` menerima seluruh `pesanan` dan `riwayat`.
 

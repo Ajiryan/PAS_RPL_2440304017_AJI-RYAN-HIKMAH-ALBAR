@@ -73,7 +73,7 @@ const render = () => {
           <div><h2 class="c-title">${b.nama}</h2><p class="c-origin">${b.asal || 'Produsen lokal'}</p></div>
         </div>
         <div class="c-body"><div class="c-price-row"><span class="c-price">${rp(b.harga)} / ${b.satuan}</span><span class="c-stock">Stok ${b.stok} ${b.satuan}</span></div>
-        ${state.user.role === 'pelanggan' ? `<a href="pesan.php?bahan=${b.id}" class="btn btn-moss btn-full">Pesan →</a>` : ''}</div></article>`;
+        ${state.user?.role === 'pelanggan' ? `<a href="pesan.php?bahan=${b.id}" class="btn btn-moss btn-full">Pesan →</a>` : (!state.user ? `<a href="login.html" class="btn btn-ghost btn-full">Login untuk Pesan →</a>` : '')}</div></article>`;
     }).join('') || '<p>Belum ada bahan baku.</p>';
   }
 
@@ -179,14 +179,28 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (halaman === 'login.html') return;
   try { state = await api('data'); } catch (e) { return notify(e.message, true); }
 
-  // menu sesuai peran
-  const role = state.user.role;
-  const boleh = ['index.html', { pelanggan: 'pesan.php', produksi: 'admin.php', pemilik: 'pemilik.php' }[role]];
-  if (!boleh.includes(halaman)) return void (location.href = boleh[1]);
+  // menu sesuai peran (beranda index.html dapat diakses sebelum login)
+  const role = state.user?.role || null;
+  const boleh = role
+    ? ['index.html', { pelanggan: 'pesan.php', produksi: 'admin.php', pemilik: 'pemilik.php' }[role]]
+    : ['index.html', 'login.html'];
+  if (!boleh.includes(halaman)) return void (location.href = role ? boleh[1] : 'login.html');
   const nav = document.querySelector('.nav-links');
-  nav.querySelectorAll('a').forEach(a => { if (!boleh.includes(a.getAttribute('href'))) a.remove(); });
-  nav.insertAdjacentHTML('beforeend', `<a href="#" class="nav-link" id="logout">Logout (${state.user.nama})</a>`);
-  $('logout').onclick = async (e) => { e.preventDefault(); await api('logout', {}); location.href = 'login.html'; };
+  nav.querySelectorAll('a').forEach(a => {
+    const href = a.getAttribute('href');
+    if (boleh.includes(href)) a.hidden = false;
+    else a.remove();
+  });
+  if (state.user) {
+    $('nav-login')?.remove();
+    nav.insertAdjacentHTML('beforeend', `<a href="#" class="nav-link" id="logout">Logout (${state.user.nama})</a>`);
+    $('logout').onclick = async (e) => { e.preventDefault(); await api('logout', {}); location.href = 'login.html'; };
+  }
+  const cta = $('home-cta');
+  if (cta) {
+    if (role === 'pelanggan') { cta.href = 'pesan.php'; cta.textContent = 'Pemesanan →'; }
+    else if (role) cta.hidden = true;
+  }
 
   if ($('ord-form') && state.user.nama && state.user.nama !== 'Pelanggan') {
     $('ord-customer').value = state.user.nama;

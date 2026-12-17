@@ -8,10 +8,10 @@ Dokumen ini menjelaskan arsitektur aplikasi **DapurLokal**, alur otorisasi per p
 
 DapurLokal menggunakan pola **Single-Page-per-Role** dengan backend PHP prosedural-modular dan database MySQL/MariaDB via PDO:
 
-- **Entry point** ([`index.php`](../dapurlokal/dapurlokal/index.php)): Mengarahkan pengunjung langsung ke `html/login.html`.
-- **Halaman publik/katalog**: [`html/login.html`](../dapurlokal/dapurlokal/html/login.html) dan [`html/index.html`](../dapurlokal/dapurlokal/html/index.html).
-- **Halaman operasional terproteksi PHP**: [`html/pesan.php`](../dapurlokal/dapurlokal/html/pesan.php), [`html/admin.php`](../dapurlokal/dapurlokal/html/admin.php), dan [`html/pemilik.php`](../dapurlokal/dapurlokal/html/pemilik.php) memanggil `jaga($role)` di baris pertama sebelum HTML dikirim ke browser.
-- **Satu endpoint terpusat**: [`api/api.php`](../dapurlokal/dapurlokal/api/api.php) melayani pengambilan data (`?a=data`) dan seluruh aksi mutasi (`POST` JSON) melalui parameter query `?a=`.
+- **Entry point** ([`index.php`](../dapurlokal/index.php)): Mengarahkan pengunjung langsung ke beranda `html/index.html`.
+- **Halaman publik/katalog**: [`html/index.html`](../dapurlokal/html/index.html) (beranda dengan tombol **Login** di pojok kanan atas header) dan [`html/login.html`](../dapurlokal/html/login.html).
+- **Halaman operasional terproteksi PHP**: [`html/pesan.php`](../dapurlokal/html/pesan.php), [`html/admin.php`](../dapurlokal/html/admin.php), dan [`html/pemilik.php`](../dapurlokal/html/pemilik.php) memanggil `jaga($role)` di baris pertama sebelum HTML dikirim ke browser.
+- **Satu endpoint terpusat**: [`api/api.php`](../dapurlokal/api/api.php) melayani pengambilan data (`?a=data`) dan seluruh aksi mutasi (`POST` JSON) melalui parameter query `?a=`.
 
 ---
 
@@ -19,8 +19,8 @@ DapurLokal menggunakan pola **Single-Page-per-Role** dengan backend PHP prosedur
 
 ```mermaid
 flowchart TD
-    A["index.php / login.html"] -->|Login / Daftar| B["api/api.php?a=login"]
-    B -->|Set sesi PHP via mulai_sesi| C["html/index.html (Katalog)"]
+    A["index.php → html/index.html (Beranda)"] -->|Klik Login| B["html/login.html → api/api.php?a=login"]
+    B -->|Set sesi PHP via mulai_sesi| C["html/index.html (Katalog + Menu Peran)"]
     C -->|role = pelanggan| D["html/pesan.php (jaga('pelanggan'))"]
     C -->|role = produksi| E["html/admin.php (jaga('produksi'))"]
     C -->|role = pemilik| F["html/pemilik.php (jaga('pemilik'))"]
@@ -28,7 +28,7 @@ flowchart TD
     G -->|Validasi user_aktif & peran| H[(MySQL: dapurlokal)]
 ```
 
-### Keamanan Sesi ([`api/auth.php`](../dapurlokal/dapurlokal/api/auth.php))
+### Keamanan Sesi ([`api/auth.php`](../dapurlokal/api/auth.php))
 1. **Cookie & Session Mode**:
    - `session.use_strict_mode = 1`
    - Cookie diset `httponly = true`, `samesite = Strict`, dan `secure` mengikuti HTTPS.
@@ -44,7 +44,7 @@ flowchart TD
 
 ---
 
-## Arsitektur Frontend ([`js/app.js`](../dapurlokal/dapurlokal/js/app.js))
+## Arsitektur Frontend ([`js/app.js`](../dapurlokal/js/app.js))
 
 Frontend berjalan tanpa framework tambahan dengan pola reactive sederhana berbasis state:
 

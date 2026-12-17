@@ -6,7 +6,7 @@ Panduan ini menjelaskan alur penggunaan aplikasi **DapurLokal** untuk setiap per
 
 ## 1. Login & Pendaftaran Akun
 
-1. Buka [`html/login.html`](../dapurlokal/dapurlokal/html/login.html).
+1. Buka beranda [`html/index.html`](../dapurlokal/html/index.html), lalu klik tombol **Login** di pojok kanan atas header (atau buka langsung [`html/login.html`](../dapurlokal/html/login.html)).
 2. Untuk masuk menggunakan akun yang sudah ada, masukkan **Username** dan **Password**, lalu klik **Masuk**.
 3. Untuk membuat akun pelanggan baru:
    - Klik tautan **Belum punya akun? Daftar pelanggan**.
@@ -16,9 +16,9 @@ Panduan ini menjelaskan alur penggunaan aplikasi **DapurLokal** untuk setiap per
 
 ## 2. Panduan Pelanggan
 
-1. Setelah login, Anda diarahkan ke **Daftar Produk / Katalog Bahan Baku** ([`html/index.html`](../dapurlokal/dapurlokal/html/index.html)).
+1. Setelah login, Anda diarahkan ke **Daftar Produk / Katalog Bahan Baku** ([`html/index.html`](../dapurlokal/html/index.html)).
 2. Gunakan kolom pencarian atau tombol kategori (`Semua`, `Hasil Laut`, `Tepung & Umbi`, `Rempah & Cabai`, `Kelapa & Nira`) untuk mencari bahan baku.
-3. Klik **Pesan →** pada kartu bahan baku atau buka menu **Pemesanan & Status** ([`html/pesan.php`](../dapurlokal/dapurlokal/html/pesan.php)).
+3. Klik **Pesan →** pada kartu bahan baku atau buka menu **Pemesanan & Status** ([`html/pesan.php`](../dapurlokal/html/pesan.php)).
 4. Pada **Form Pemesanan**:
    - Ketik **Nama Pelanggan / Usaha** (misalnya: `Warung Bu Narti`).
    - Pilih **Bahan Baku Lokal** dan isi **Jumlah Pesanan** (`1` – `50000`).
@@ -30,7 +30,7 @@ Panduan ini menjelaskan alur penggunaan aplikasi **DapurLokal** untuk setiap per
 
 ## 3. Panduan Bagian Produksi & Stok
 
-Buka halaman **Stok & Produksi** ([`html/admin.php`](../dapurlokal/dapurlokal/html/admin.php)):
+Buka halaman **Stok & Produksi** ([`html/admin.php`](../dapurlokal/html/admin.php)):
 
 - **Menambah Bahan Baku Baru**: Isi form **Tambah Bahan Baku Lokal** di panel kiri dan klik **+ Simpan Bahan Baku**.
 - **Mengubah Data Bahan Baku**: Klik tombol **Ubah** pada baris bahan di tabel stok, edit data pada form, lalu klik **Simpan Perubahan** (atau **Batal Ubah** untuk membatalkan).
@@ -46,7 +46,7 @@ Buka halaman **Stok & Produksi** ([`html/admin.php`](../dapurlokal/dapurlokal/ht
 
 ## 4. Panduan Pemilik Usaha
 
-Buka halaman **Rekap & Laporan** ([`html/pemilik.php`](../dapurlokal/dapurlokal/html/pemilik.php)):
+Buka halaman **Rekap & Laporan** ([`html/pemilik.php`](../dapurlokal/html/pemilik.php)):
 
 - **Ringkasan KPI**: Memantau total pesanan, jumlah produksi selesai, akumulasi unit bahan terpakai, dan total nilai pesanan.
 - **Rekap & Riwayat**: Memeriksa tabel **Rekap Pemakaian & Sisa Bahan Baku** serta **Riwayat Produksi**.
