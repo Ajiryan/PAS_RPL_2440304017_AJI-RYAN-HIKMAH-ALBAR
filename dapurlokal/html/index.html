@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Daftar Produk — DapurLokal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/index.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-name">DapurLokal</span>
+        <span class="brand-tag">Bahan Baku Lokal</span>
+      </a>
+      <nav class="nav-links" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-link active">Daftar Produk</a>
+        <a href="pesan.html" class="nav-link">Pemesanan &amp; Status</a>
+        <a href="admin.html" class="nav-link">Stok &amp; Produksi</a>
+        <a href="pemilik.html" class="nav-link">Rekap &amp; Laporan</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="canva-home">
+    <section class="canva-hero">
+      <span class="canva-hero-badge">Katalog Bahan Baku Lokal</span>
+      <h1>Pilih bahan baku lokal pesananmu</h1>
+      <p>Jelajahi daftar bahan baku lokal yang tersedia, lalu klik pesan untuk masuk ke halaman pemesanan dan pantau status produksinya.</p>
+      <div class="canva-search-bar">
+        <input type="text" id="home-search" placeholder="Cari bahan baku atau asal..." aria-label="Cari bahan baku lokal">
+        <a href="pesan.html" class="btn btn-moss btn-sm">Pemesanan →</a>
+      </div>
+    </section>
+
+    <div class="canva-filter-row">
+      <div class="cat-list" id="home-cats"></div>
+      <div class="canva-meta-right">
+        <span class="mono" id="home-count">0 bahan</span>
+      </div>
+    </div>
+
+    <section class="canva-cards-grid" id="home-raw-grid"></section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="../js/app.js"></script>
+</body>
+</html>
