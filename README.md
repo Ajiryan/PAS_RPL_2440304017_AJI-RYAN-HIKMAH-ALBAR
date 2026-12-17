@@ -1,121 +1,48 @@
-# DapurLokal — Sistem Manajemen Stok & Produksi Bahan Baku Lokal
+# Paket Pengumpulan PAS RPL 2026 — `2440304017`
 
-Aplikasi web berbasis **PHP**, **MySQL**, dan **JavaScript (Vanilla)** untuk mengelola pemesanan bahan baku lokal, stok bahan baku, proses produksi, serta rekap dan laporan bagi pemilik usaha.
-
----
-
-## Fitur Utama Berdasarkan Peran
-
-### 1. Pelanggan (`pelanggan`)
-- **Katalog Bahan Baku** ([`html/index.html`](dapurlokal/dapurlokal/html/index.html)): Menjelajahi daftar bahan baku lokal, filter berdasarkan kategori (`Hasil Laut`, `Tepung & Umbi`, `Rempah & Cabai`, `Kelapa & Nira`), serta pencarian nama/asal bahan.
-- **Pemesanan & Status Produksi** ([`html/pesan.php`](dapurlokal/dapurlokal/html/pesan.php)):
-  - Mengisi **Nama Pelanggan / Usaha** secara bebas (tidak terkunci pada nama akun demo).
-  - Memilih bahan baku, jumlah pesanan, serta catatan produksi dengan kalkulasi estimasi total dan cek stok tersedia secara langsung.
-  - Memantau status pesanan secara real-time (`Menunggu`, `Diproduksi`, `Selesai`) beserta fitur pencarian riwayat pesanan.
-
-### 2. Bagian Produksi & Stok (`produksi`)
-- **Manajemen Bahan Baku** ([`html/admin.php`](dapurlokal/dapurlokal/html/admin.php)):
-  - Menambah, mengubah (`nama`, `kategori`, `asal`, `harga`), menyesuaikan stok (`+ Stok` / `- Kurangi`), dan menghapus bahan baku (beserta relasi riwayat dan pesanannya dalam satu transaksi).
-  - Indikator status stok otomatis (`Aman` vs `Menipis` jika stok <= 250).
-- **Proses Produksi Pesanan**:
-  - Memfilter dan mencari pesanan pelanggan.
-  - **Mulai Produksi**: Mengurangi stok `bahan_baku` sesuai jumlah pesanan, mencatat ke `riwayat_produksi`, dan mengubah status menjadi `Diproduksi`.
-  - **Tandai Selesai**: Mengubah status pesanan menjadi `Selesai` dan mencatat tahap `Selesai Produksi`.
-  - Menghapus pesanan yang masih berstatus `Menunggu`.
-- **Log Aktivitas**: Menampilkan 10 catatan terbaru perubahan stok dan aktivitas produksi.
-
-### 3. Pemilik Usaha (`pemilik`)
-- **Rekap & Laporan** ([`html/pemilik.php`](dapurlokal/dapurlokal/html/pemilik.php)):
-  - Ringkasan KPI: total pesanan, produksi selesai, akumulasi bahan terpakai, dan total nilai pesanan.
-  - Tabel **Rekap Pemakaian & Sisa Bahan Baku**, **Riwayat Produksi**, dan **Laporan Pesanan** dengan filter status.
-  - **Export CSV** untuk data pesanan, rekap bahan, dan riwayat produksi, serta dukungan **Cetak Laporan** (`window.print()`).
+- **Nama:** Aji Ryan Hikmah Albar
+- **NPM:** `2440304017`
+- **Proyek:** Nomor 17 — Sistem Manajemen Produksi Makanan Lokal (*DapurLokal*)
+- **Tema:** Tema 4 — Technopreneurship dan Usaha
+- **Program Studi:** Sarjana Teknik Komputer, Fakultas Teknik, Universitas Borneo Tarakan
+- **Repositori GitHub:** `https://github.com/Ajiryan/PAS_RPL_2440304017_AJI-RYAN-HIKMAH-ALBAR`
 
 ---
 
-## Struktur Direktori
+## Struktur Folder Pengumpulan
 
-```text
-PAS RPL/
-├── .gitignore
-├── README.md
-└── dapurlokal/
-    └── dapurlokal/
-        ├── .htaccess                 # Melindungi akses langsung ke database.sql
-        ├── index.php                 # Redirect awal ke html/login.html
-        ├── database.sql              # Skema tabel & data awal (akun demo + bahan baku)
-        ├── api/
-        │   ├── config.php            # Koneksi PDO MySQL (db: dapurlokal)
-        │   ├── auth.php              # Manajemen sesi, idle timeout 30 menit, & guard peran jaga()
-        │   └── api.php               # Endpoint JSON API & migrasi skema otomatis
-        ├── css/
-        │   ├── base.css              # Design tokens, layout, komponen tabel, tombol, toast
-        │   ├── index.css             # Styling katalog beranda
-        │   ├── login.css             # Styling halaman login & daftar
-        │   ├── ops.css               # Styling halaman produksi & pemilik
-        │   ├── pesan.css             # Styling halaman pemesanan
-        │   └── style.css             # Stylesheet tema editorial alternatif
-        ├── html/
-        │   ├── login.html            # Halaman login & pendaftaran akun pelanggan
-        │   ├── index.html            # Katalog bahan baku lokal
-        │   ├── pesan.php             # Form pemesanan & status produksi (khusus pelanggan)
-        │   ├── admin.php             # Stok & produksi (khusus produksi)
-        │   └── pemilik.php           # Rekap & laporan (khusus pemilik)
-        └── js/
-            └── app.js                # Integrasi API, render UI, validasi, & export CSV
-```
-
----
-
-## Skema Database (`dapurlokal`)
-
-Didefinisikan pada [`dapurlokal/dapurlokal/database.sql`](dapurlokal/dapurlokal/database.sql):
-
-| Tabel | Keterangan |
+| Folder / File | Isi |
 | :--- | :--- |
-| `users` | Menyimpan akun pengguna (`id`, `nama`, `username`, `password` hash, `role`: `pelanggan`, `produksi`, `pemilik`). |
-| `bahan_baku` | Data bahan baku lokal (`id`, `nama`, `kategori`, `satuan`, `asal`, `harga`, `stok`). |
-| `pesanan` | Data pesanan (`id`, `user_id`, `pelanggan`, `bahan_id`, `qty`, `catatan`, `total`, `status`, `created_at`). |
-| `riwayat_produksi` | Log penambahan/pengurangan stok & tahap produksi (`id`, `pesanan_id`, `bahan_id`, `tahap`, `jumlah`, `sisa`, `waktu`). |
+| `01_LAPORAN/` | `2440304017_Aji Ryan Hikmah Albar_PAS.docx` dan `.pdf` — Laporan lengkap (Ringkasan, BAB I–VII, Daftar Pustaka, Lampiran, 5 diagram UML, dan tangkapan layar uji) |
+| `02_REQUIREMENT/` | `REQUIREMENT_AND_CHARTER` — Project Charter (Lampiran A), Pemangku Kepentingan (Lampiran B), 8 FR dan 4 NFR (Lampiran C) |
+| `03_UML_ARSITEKTUR/` | `UML_DAN_ARSITEKTUR` + 5 gambar diagram `.png` (Use Case, Activity, Sequence, ERD, Arsitektur) |
+| `04_PRODUK_SOURCE/` | Folder `dapurlokal/` (kode sumber PHP, HTML, CSS, JavaScript, `database.sql`) dan `README.md` cara menjalankan |
+| `05_TEST_EVIDENCE/` | `PENGUJIAN_DAN_TRACEABILITY` — 15 kasus uji (14 PASS, 1 FAIL) dan matriks keterlacakan + 12 tangkapan layar bukti (`EV-01` s.d. `EV-12`) |
+| `06_RISK_MAINTENANCE/` | `RISIKO_DAN_CHANGE_REQUEST` — 4 risiko utama (Lampiran F) dan Change Request `CR-01` (Lampiran G) |
+| `07_GIT_EVIDENCE/` | `GIT_LOG_DAN_KONTRIBUSI` — Log kontribusi dan panduan bukti repositori (Lampiran H) |
+| `08_PRESENTASI/` | `SLIDE_PRESENTASI_OUTLINE` — Kerangka 6 bagian, skenario demo, dan persiapan tanya jawab |
+| `09_REFLEKSI/` | `REFLEKSI_INDIVIDU` — Refleksi individu mahasiswa (Lampiran I) |
+
+Setiap dokumen `.docx` tersedia pula dalam `.pdf`.
 
 ---
 
-## Endpoint API (`api/api.php`)
+## Ringkasan Capaian
 
-Seluruh endpoint selain `?a=data` menggunakan metode `POST` dengan `Content-Type: application/json`:
-
-- **Autentikasi**: `?a=daftar`, `?a=login`, `?a=logout`
-- **Ambil Data**: `?a=data` (`GET`)
-- **Pelanggan**: `?a=pesan`
-- **Produksi**: `?a=bahan_tambah`, `?a=bahan_ubah`, `?a=bahan_stok`, `?a=bahan_hapus`, `?a=pesanan_hapus`, `?a=status`
-
----
-
-## Keamanan & Validasi
-
-- **Session Hardening** ([`api/auth.php`](dapurlokal/dapurlokal/api/auth.php)):
-  - Cookie `httponly`, `samesite=Strict`, dan `use_strict_mode=1`.
-  - Regenerasi session ID saat login (`session_regenerate_id(true)`) untuk mencegah session fixation.
-  - Validasi User-Agent hash dan batas waktu tidak aktif (`BATAS_DIAM = 1800` detik / 30 menit).
-  - Verifikasi role langsung dari database pada setiap request serta proteksi halaman server-side melalui fungsi `jaga($role)`.
-- **Proteksi Query**: Menggunakan PDO Prepared Statements untuk seluruh query yang menerima input pengguna.
-- **Proteksi Export CSV**: Sanitasi formula injection (`=`, `+`, `@`, `-`) pada fungsi `unduhCSV()` di [`js/app.js`](dapurlokal/dapurlokal/js/app.js).
+- 8 kebutuhan fungsional (FR-01 s.d. FR-08) dan 4 nonfungsional (NFR-01 s.d. NFR-04).
+- 5 diagram desain: Use Case, Activity, Sequence, ERD (4 tabel), Arsitektur 3 lapis.
+- 15 kasus uji: **14 PASS**, **1 FAIL** (TC-14 → cacat terbuka DEF-01, tata letak seluler 390 px).
+- 4 risiko utama (R-01 s.d. R-04) dan 1 permintaan perubahan (CR-01).
+- Penggunaan AI diakui secara terbuka pada subbab 6.4 laporan.
 
 ---
 
-## Cara Menjalankan (Laragon / Localhost)
+## Dokumentasi Tambahan
 
-1. Jalankan **Apache** dan **MySQL** di Laragon.
-2. Pastikan konfigurasi database pada [`api/config.php`](dapurlokal/dapurlokal/api/config.php) sesuai dengan MySQL lokal Anda (default: host `127.0.0.1`, port `3306`, database `dapurlokal`, user `root`, password kosong).
-3. Impor file [`database.sql`](dapurlokal/dapurlokal/database.sql) melalui phpMyAdmin atau MySQL CLI untuk membuat database, tabel, akun demo, dan data awal bahan baku.
-4. Buka di browser:
-   `http://localhost/PAS%20RPL/dapurlokal/dapurlokal/`
+- [Cara Menjalankan Aplikasi](dapurlokal/dapurlokal/README.md) — Prasyarat Laragon, impor `database.sql`, dan akun demo.
+- [Arsitektur Sistem](docs/ARSITEKTUR.md) — Alur aplikasi, otorisasi peran, keamanan sesi (`auth.php`), dan struktur frontend.
+- [Dokumentasi Database](docs/DATABASE.md) — ERD, detail tabel, relasi `ON DELETE CASCADE`, dan migrasi otomatis.
+- [Dokumentasi API](docs/API.md) — Spesifikasi endpoint `api/api.php?a=...`, payload JSON, validasi, dan kode HTTP.
+- [Panduan Pengguna](docs/PANDUAN_PENGGUNA.md) — Petunjuk penggunaan untuk pelanggan, bagian produksi, dan pemilik usaha.
+- [Changelog](CHANGELOG.md) — Catatan perubahan proyek.
 
-### Akun Demo
-
-Password untuk semua akun demo adalah **`demo123`**:
-
-| Peran | Username | Password |
-| :--- | :--- | :--- |
-| Pelanggan | `pelanggan` | `demo123` |
-| Bagian Produksi | `produksi` | `demo123` |
-| Pemilik Usaha | `pemilik` | `demo123` |
