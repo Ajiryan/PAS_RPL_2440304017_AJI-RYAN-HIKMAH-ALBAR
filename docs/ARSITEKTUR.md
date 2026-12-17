@@ -29,6 +29,7 @@ flowchart TD
 ```
 
 ### Keamanan Sesi ([`api/auth.php`](../dapurlokal/api/auth.php))
+
 1. **Cookie & Session Mode**:
    - `session.use_strict_mode = 1`
    - Cookie diset `httponly = true`, `samesite = Strict`, dan `secure` mengikuti HTTPS.

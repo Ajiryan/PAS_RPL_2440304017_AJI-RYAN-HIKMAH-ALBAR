@@ -56,6 +56,7 @@ erDiagram
 ## Detail Struktur Tabel
 
 ### 1. `users`
+
 Menyimpan akun pengguna dan perannya.
 
 | Kolom | Tipe | Keterangan |
@@ -67,6 +68,7 @@ Menyimpan akun pengguna dan perannya.
 | `role` | `ENUM('pelanggan','produksi','pemilik') NOT NULL` | Peran akses pengguna |
 
 ### 2. `bahan_baku`
+
 Menyimpan katalog bahan baku lokal dan stok berjalan.
 
 | Kolom | Tipe | Keterangan |
@@ -80,6 +82,7 @@ Menyimpan katalog bahan baku lokal dan stok berjalan.
 | `stok` | `INT NOT NULL` | Jumlah stok tersedia saat ini |
 
 ### 3. `pesanan`
+
 Menyimpan pesanan pelanggan yang masuk ke antrean produksi.
 
 | Kolom | Tipe | Keterangan |
@@ -95,6 +98,7 @@ Menyimpan pesanan pelanggan yang masuk ke antrean produksi.
 | `created_at` | `TIMESTAMP DEFAULT CURRENT_TIMESTAMP` | Waktu pembuatan pesanan |
 
 ### 4. `riwayat_produksi`
+
 Mencatat setiap perubahan stok manual maupun pengurangan stok saat proses produksi.
 
 | Kolom | Tipe | Keterangan |

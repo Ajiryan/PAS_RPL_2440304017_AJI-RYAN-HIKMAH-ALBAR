@@ -22,7 +22,7 @@ Aplikasi web manajemen pemesanan, stok bahan baku lokal, dan proses produksi ber
    - Password: *(kosong)*
 3. Buka **phpMyAdmin** (atau MySQL CLI) lalu impor file [`database.sql`](database.sql) untuk membuat database `dapurlokal`, seluruh tabel (`users`, `bahan_baku`, `pesanan`, `riwayat_produksi`), akun demo, dan data contoh bahan baku lokal.
 4. Akses aplikasi di browser:
-   - `http://localhost/PAS%20RPL/dapurlokal/`
+   - `<http://localhost/PAS%20RPL/dapurlokal/>`
    - Halaman utama akan otomatis mengarahkan ke beranda [`html/index.html`](html/index.html) dengan tombol **Login** di pojok kanan atas header.
 
 ---
